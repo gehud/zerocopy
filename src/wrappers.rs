@@ -128,7 +128,10 @@ impl_known_layout!(T => Unalign<T>);
 //   `UnsafeCell`s exactly when `T` does.
 // - `TryFromBytes`: `Unalign<T>` has the same the same bit validity as `T`, so
 //   `T::is_bit_valid` is a sound implementation of `is_bit_valid`.
-#[allow(unused_unsafe)] // Unused when `feature = "derive"`.
+//
+// `#[allow(unused_unsafe)]` is needed because `unsafe` is unused when `feature
+// = "derive"`.
+#[allow(unused_unsafe)]
 const _: () = unsafe {
     impl_or_verify!(T => Unaligned for Unalign<T>);
     impl_or_verify!(T: Immutable => Immutable for Unalign<T>);
