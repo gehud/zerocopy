@@ -212,6 +212,7 @@
 // `unknown_lints` is `warn` by default and we deny warnings in CI, so without
 // this attribute, any unknown lint would cause a CI failure when testing with
 // our MSRV.
+#![feature(slice_ptr_get)]
 #![allow(unknown_lints, non_local_definitions, unreachable_patterns)]
 #![deny(renamed_and_removed_lints)]
 #![deny(
@@ -358,6 +359,8 @@ pub mod doctests;
 // stuttering.
 pub mod error;
 mod impls;
+#[doc(hidden)]
+pub mod init;
 #[doc(hidden)]
 pub mod layout;
 mod macros;
