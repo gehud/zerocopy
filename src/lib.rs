@@ -302,7 +302,7 @@
     clippy::arithmetic_side_effects,
     clippy::indexing_slicing,
 ))]
-#![cfg_attr(not(any(test, kani, feature = "std")), no_std)]
+// #![cfg_attr(not(any(test, kani, feature = "std")), no_std)]
 // NOTE: This attribute should have the effect of causing CI to fail if
 // `stdarch_x86_avx512` - which is currently stable in 1.89.0-nightly as of this
 // writing on 2025-06-10 - has its stabilization rolled back.

@@ -24,6 +24,9 @@ license = "BSD-2-Clause OR Apache-2.0 OR MIT"
 repository = "https://github.com/google/zerocopy"
 rust-version = "1.56.0"
 
+[lib]
+crate-type = ["lib", "dylib"]
+
 exclude = [".*"]
 
 [package.metadata.build-rs]
